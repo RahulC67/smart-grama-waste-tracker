@@ -1,7 +1,5 @@
 # ♻️ Smart Grama Waste Tracker
 
-> A web-based waste management system developed using **Spring Boot, Java, MySQL, Thymeleaf, HTML, CSS, JavaScript, Bootstrap, and Spring Security** to streamline complaint registration, cleaner assignment, vehicle management, and waste collection tracking.
-
 ![Java](https://img.shields.io/badge/Java-17-orange)
 ![Spring Boot](https://img.shields.io/badge/SpringBoot-3.x-brightgreen)
 ![MySQL](https://img.shields.io/badge/MySQL-8-blue)
@@ -13,9 +11,9 @@
 
 # 📌 Project Overview
 
-Smart Grama Waste Tracker is a web application designed to simplify and improve waste management processes in villages and local communities.
+Smart Grama Waste Tracker is a web-based waste management system developed to simplify complaint registration, waste collection, cleaner assignment, vehicle management, and complaint tracking for villages and local communities.
 
-The system enables citizens to register waste-related complaints, administrators to assign cleaners and vehicles, and cleaners to update the status of assigned tasks with completion evidence. The platform also provides notification support and complaint tracking to improve transparency and efficiency.
+The platform enables citizens to report waste-related issues, administrators to efficiently manage complaints and resources, and cleaners to update task progress with completion evidence. By digitizing the waste management workflow, the system improves operational efficiency, transparency, and communication among all stakeholders.
 
 ---
 
@@ -190,34 +188,6 @@ Citizen Can Track Status
 
 ---
 
-# 📷 Screenshots
-
-### Login Page
-
-(Add Screenshot)
-
-### Citizen Dashboard
-
-(Add Screenshot)
-
-### Admin Dashboard
-
-(Add Screenshot)
-
-### Complaint Registration
-
-(Add Screenshot)
-
-### Cleaner Dashboard
-
-(Add Screenshot)
-
-### Complaint Tracking
-
-(Add Screenshot)
-
----
-
 # 🔐 Security Features
 
 - Spring Security Authentication
@@ -237,15 +207,11 @@ Citizen Can Track Status
 git clone https://github.com/RahulC67/smart-grama-waste-tracker.git
 ```
 
----
-
 ## Navigate to Project
 
 ```bash
 cd smart-grama-waste-tracker
 ```
-
----
 
 ## Configure Database
 
@@ -261,15 +227,11 @@ Update your database credentials in:
 src/main/resources/application.properties
 ```
 
----
-
 ## Install Dependencies
 
 ```bash
 mvn clean install
 ```
-
----
 
 ## Run Application
 
@@ -282,8 +244,6 @@ or run
 ```text
 GramaWasteTrackerApplication.java
 ```
-
----
 
 ## Open Browser
 
@@ -370,4 +330,4 @@ Smart Grama Waste Tracker provides a centralized digital platform for managing w
 
 ---
 
-## ⭐ If you found this project useful, please consider giving it a star.
+## ⭐ If you found this project useful, please consider giving it a Star!
