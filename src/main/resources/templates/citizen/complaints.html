@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('My Complaints')}"></head>
+<body>
+<div th:replace="~{fragments/navbar-citizen :: navbar}"></div>
+<div class="container-fluid mt-5 pt-4 p-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold">My Complaints</h3>
+    <a th:href="@{/citizen/complaints/new}" class="btn btn-success rounded-pill">
+      <i class="fas fa-plus me-2"></i>New Complaint
+    </a>
+  </div>
+  <div class="card shadow-sm border-0 rounded-4">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr><th>#</th><th>Location</th><th>Description</th><th>Status</th><th>Cleaner</th><th>Date</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="r : ${reports}">
+            <td class="fw-bold" th:text="'#' + ${r.id}"></td>
+            <td th:text="${r.location}"></td>
+            <td th:text="${#strings.abbreviate(r.description, 50)}"></td>
+            <td>
+              <span class="badge rounded-pill"
+                th:classappend="${r.status.name() == 'PENDING'} ? 'bg-warning text-dark' :
+                               (${r.status.name() == 'ASSIGNED'} ? 'bg-info' :
+                               (${r.status.name() == 'IN_PROGRESS'} ? 'bg-primary' :
+                               (${r.status.name() == 'COMPLETED'} ? 'bg-success' : 'bg-danger')))"
+                th:text="${r.status}"></span>
+            </td>
+            <td th:text="${r.cleaner != null ? r.cleaner.name : 'Not assigned'}"></td>
+            <td th:text="${#temporals.format(r.createdAt, 'dd MMM yyyy')}"></td>
+            <td>
+              <a th:href="@{/citizen/complaints/{id}(id=${r.id})}" class="btn btn-sm btn-outline-success rounded-pill">Track</a>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(reports)}">
+            <td colspan="7" class="text-center py-5 text-muted">
+              No complaints yet. <a th:href="@{/citizen/complaints/new}">Report garbage now!</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

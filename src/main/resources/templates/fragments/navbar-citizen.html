@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-success fixed-top shadow">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" th:href="@{/citizen/dashboard}">
+      <i class="fas fa-leaf me-2"></i>Grama Waste
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" th:href="@{/citizen/dashboard}"><i class="fas fa-home me-1"></i>Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/citizen/complaints/new}"><i class="fas fa-plus me-1"></i>New Complaint</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/citizen/complaints}"><i class="fas fa-list me-1"></i>My Complaints</a></li>
+      </ul>
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item me-2">
+          <a class="nav-link position-relative" th:href="@{/citizen/notifications}">
+            <i class="fas fa-bell fa-lg"></i>
+            <span th:if="${unreadCount > 0}" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" th:text="${unreadCount}">0</span>
+          </a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="fas fa-user-circle me-1"></i>Account</a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" th:href="@{/citizen/profile}">Profile</a></li>
+            <li><a class="dropdown-item text-danger" th:href="@{/auth/logout}">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('My Tasks')}"></head>
+<body>
+<div th:replace="~{fragments/navbar-cleaner :: navbar}"></div>
+<div class="container-fluid mt-5 pt-4 p-4">
+  <h3 class="fw-bold mb-4">My Assigned Tasks</h3>
+  <div class="card shadow-sm border-0 rounded-4">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-dark">
+          <tr><th>#</th><th>Location</th><th>Citizen</th><th>Status</th><th>Date</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="r : ${reports}">
+            <td class="fw-bold" th:text="'#' + ${r.id}"></td>
+            <td th:text="${r.location}"></td>
+            <td th:text="${r.citizen.name}"></td>
+            <td>
+              <span class="badge rounded-pill"
+                th:classappend="${r.status.name() == 'ASSIGNED'} ? 'bg-info' :
+                               (${r.status.name() == 'IN_PROGRESS'} ? 'bg-primary' :
+                               (${r.status.name() == 'COMPLETED'} ? 'bg-success' : 'bg-secondary'))"
+                th:text="${r.status}"></span>
+            </td>
+            <td th:text="${#temporals.format(r.createdAt, 'dd MMM yyyy')}"></td>
+            <td><a th:href="@{/cleaner/complaints/{id}(id=${r.id})}" class="btn btn-sm btn-outline-primary rounded-pill">Open</a></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(reports)}">
+            <td colspan="6" class="text-center py-5 text-muted">No tasks assigned yet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Cleaner Dashboard')}"></head>
+<body>
+<div th:replace="~{fragments/navbar-cleaner :: navbar}"></div>
+<div class="container-fluid mt-5 pt-4 p-4">
+
+  <div class="card border-0 rounded-4 shadow-sm mb-4 text-white" style="background:linear-gradient(135deg,#0d47a1,#1976d2);">
+    <div class="card-body py-4 px-4">
+      <h4 class="fw-bold mb-1">Welcome, <span th:text="${cleaner.name}">Cleaner</span>!</h4>
+      <p class="mb-0 opacity-75">You have <span th:text="${#lists.size(activeComplaints)}">0</span> active task(s) today.</p>
+    </div>
+  </div>
+
+  <div th:if="${success}" class="alert alert-success alert-dismissible fade show">
+    <i class="fas fa-check-circle me-2"></i><span th:text="${success}"></span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+
+  <!-- Stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4 col-6">
+      <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
+        <i class="fas fa-tasks fa-2x text-primary mb-2"></i>
+        <div class="fs-3 fw-bold text-primary" th:text="${#lists.size(activeComplaints)}">0</div>
+        <div class="text-muted small">Active Tasks</div>
+      </div>
+    </div>
+    <div class="col-md-4 col-6">
+      <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
+        <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+        <div class="fs-3 fw-bold text-success" th:text="${completedCount}">0</div>
+        <div class="text-muted small">Completed</div>
+      </div>
+    </div>
+    <div class="col-md-4 col-6">
+      <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
+        <i class="fas fa-list fa-2x text-secondary mb-2"></i>
+        <div class="fs-3 fw-bold text-secondary" th:text="${#lists.size(allComplaints)}">0</div>
+        <div class="text-muted small">Total Assigned</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Tasks -->
+  <div class="card shadow-sm border-0 rounded-4">
+    <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center py-3">
+      <h5 class="fw-bold mb-0"><i class="fas fa-tasks me-2 text-primary"></i>Active Tasks</h5>
+      <a th:href="@{/cleaner/complaints}" class="btn btn-sm btn-outline-primary rounded-pill">View All</a>
+    </div>
+    <div class="card-body p-0">
+      <div th:each="r : ${activeComplaints}" class="border-bottom p-3">
+        <div class="row align-items-center">
+          <div class="col-md-7">
+            <h6 class="fw-bold mb-1"><i class="fas fa-map-marker-alt text-danger me-1"></i><span th:text="${r.location}"></span></h6>
+            <p class="text-muted small mb-1" th:text="${#strings.abbreviate(r.description, 80)}"></p>
+            <span class="badge rounded-pill"
+              th:classappend="${r.status.name() == 'ASSIGNED'} ? 'bg-info' : 'bg-primary'"
+              th:text="${r.status}"></span>
+          </div>
+          <div class="col-md-5 text-md-end mt-2 mt-md-0">
+            <a th:if="${r.latitude != null}"
+               th:href="'https://www.google.com/maps/dir/?api=1&destination=' + ${r.latitude} + ',' + ${r.longitude}"
+               target="_blank" class="btn btn-sm btn-danger rounded-pill me-1">
+              <i class="fas fa-route me-1"></i>Navigate
+            </a>
+            <a th:href="@{/cleaner/complaints/{id}(id=${r.id})}" class="btn btn-sm btn-primary rounded-pill">
+              <i class="fas fa-eye me-1"></i>Open
+            </a>
+          </div>
+        </div>
+      </div>
+      <div th:if="${#lists.isEmpty(activeComplaints)}" class="text-center py-5 text-muted">
+        <i class="fas fa-clipboard-check fa-3x mb-3 d-block opacity-50"></i>
+        No active tasks right now. Great job!
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

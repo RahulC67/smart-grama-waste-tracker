@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('My Dashboard')}"></head>
+<body>
+<div th:replace="~{fragments/navbar-citizen :: navbar}"></div>
+<div class="container-fluid mt-5 pt-4 p-4">
+
+  <!-- Welcome Banner -->
+  <div class="card border-0 rounded-4 shadow-sm mb-4 text-white" style="background: linear-gradient(135deg,#1a6b1a,#2ecc71);">
+    <div class="card-body py-4 px-4">
+      <div class="row align-items-center">
+        <div class="col">
+          <h4 class="fw-bold mb-1">Welcome, <span th:text="${citizen.name}">Citizen</span>!</h4>
+          <p class="mb-0 opacity-75">Help keep your city clean by reporting garbage.</p>
+        </div>
+        <div class="col-auto">
+          <a th:href="@{/citizen/complaints/new}" class="btn btn-warning fw-bold rounded-pill px-4 py-2">
+            <i class="fas fa-plus me-2"></i>Report Garbage
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div th:if="${success}" class="alert alert-success alert-dismissible fade show">
+    <i class="fas fa-check-circle me-2"></i><span th:text="${success}"></span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+  <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+  <!-- Stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4 col-6">
+      <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
+        <i class="fas fa-list-alt fa-2x text-success mb-2"></i>
+        <div class="fs-3 fw-bold text-success" th:text="${totalComplaints}">0</div>
+        <div class="text-muted small">Total Complaints</div>
+      </div>
+    </div>
+    <div class="col-md-4 col-6">
+      <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
+        <i class="fas fa-clock fa-2x text-warning mb-2"></i>
+        <div class="fs-3 fw-bold text-warning" th:text="${pendingCount}">0</div>
+        <div class="text-muted small">Pending</div>
+      </div>
+    </div>
+    <div class="col-md-4 col-6">
+      <div class="card border-0 shadow-sm rounded-4 p-3 text-center">
+        <i class="fas fa-check-circle fa-2x text-primary mb-2"></i>
+        <div class="fs-3 fw-bold text-primary" th:text="${completedCount}">0</div>
+        <div class="text-muted small">Resolved</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications -->
+  <div class="card shadow-sm border-0 rounded-4 mb-4" th:if="${not #lists.isEmpty(notifications)}">
+    <div class="card-header bg-warning border-0 py-3">
+      <h6 class="fw-bold mb-0"><i class="fas fa-bell me-2"></i>New Notifications</h6>
+    </div>
+    <div class="card-body p-0">
+      <div th:each="n : ${notifications}" class="d-flex align-items-start p-3 border-bottom">
+        <i class="fas fa-circle-notch text-warning me-3 mt-1"></i>
+        <div>
+          <p class="mb-0 fw-semibold" th:text="${n.message}"></p>
+          <small class="text-muted" th:text="${#temporals.format(n.createdAt, 'dd MMM yyyy hh:mm a')}"></small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Complaints -->
+  <div class="card shadow-sm border-0 rounded-4">
+    <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center py-3">
+      <h5 class="fw-bold mb-0"><i class="fas fa-file-alt me-2 text-success"></i>My Complaints</h5>
+      <a th:href="@{/citizen/complaints}" class="btn btn-sm btn-outline-success rounded-pill">View All</a>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+          <tr><th>#</th><th>Location</th><th>Status</th><th>Date</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+          <tr th:each="r, rStat : ${myReports}" th:if="${rStat.index < 5}">
+            <td class="fw-bold" th:text="'#' + ${r.id}"></td>
+            <td th:text="${r.location}"></td>
+            <td>
+                <span class="badge rounded-pill"
+                      th:classappend="${r.status.name() == 'PENDING'} ? 'bg-warning text-dark' :
+                                 (${r.status.name() == 'ASSIGNED'} ? 'bg-info' :
+                                 (${r.status.name() == 'IN_PROGRESS'} ? 'bg-primary' :
+                                 (${r.status.name() == 'COMPLETED'} ? 'bg-success' : 'bg-danger')))"
+                      th:text="${r.status}"></span>
+            </td>
+            <td th:text="${#temporals.format(r.createdAt, 'dd MMM yyyy')}"></td>
+            <td>
+              <a th:href="@{/citizen/complaints/{id}(id=${r.id})}" class="btn btn-sm btn-outline-success rounded-pill">Track</a>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(myReports)}">
+            <td colspan="5" class="text-center py-5 text-muted">
+              <i class="fas fa-inbox fa-3x mb-3 d-block text-muted opacity-50"></i>
+              No complaints yet. <a th:href="@{/citizen/complaints/new}">Report one now!</a>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+/* Smart Grama Waste Tracker - Global Styles */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #f4f7f6;
+}
+
+.navbar { z-index: 1030; }
+
+.card { transition: box-shadow 0.2s ease; }
+
+.table-hover tbody tr:hover { background-color: #f1f9f3; }
+
+.btn { transition: all 0.2s ease; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb { background: #2ecc71; border-radius: 10px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+
+.badge { font-weight: 500; }
+
+img.img-fluid, img.img-thumbnail { object-fit: cover; }
+
+@media (max-width: 768px) {
+    .display-3 { font-size: 2.2rem; }
+}

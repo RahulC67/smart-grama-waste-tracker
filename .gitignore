@@ -1,0 +1,9 @@
+target/
+*.class
+.idea/
+*.iml
+.DS_Store
+uploads/complaints/*
+uploads/completions/*
+!uploads/complaints/.gitkeep
+!uploads/completions/.gitkeep

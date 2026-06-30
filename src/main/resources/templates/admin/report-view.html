@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Report Details')}"></head>
+<body>
+<div th:replace="~{fragments/navbar-admin :: navbar}"></div>
+<div class="container-fluid mt-5 pt-4 p-4">
+  <div class="mb-3">
+    <a th:href="@{/admin/reports}" class="btn btn-outline-secondary btn-sm rounded-pill">
+      <i class="fas fa-arrow-left me-1"></i>Back to Reports
+    </a>
+  </div>
+  <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+  <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+  <div class="row g-4">
+    <!-- Complaint Details -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0 rounded-4 mb-4">
+        <div class="card-header bg-white border-0 py-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold mb-0"><i class="fas fa-file-alt me-2 text-success"></i>Complaint #<span th:text="${report.id}"></span></h5>
+            <span class="badge rounded-pill fs-6"
+              th:classappend="${report.status.name() == 'PENDING'} ? 'bg-warning text-dark' :
+                             (${report.status.name() == 'ASSIGNED'} ? 'bg-info' :
+                             (${report.status.name() == 'IN_PROGRESS'} ? 'bg-primary' :
+                             (${report.status.name() == 'COMPLETED'} ? 'bg-success' : 'bg-danger')))"
+              th:text="${report.status}"></span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="text-muted small fw-semibold">LOCATION</label>
+              <p class="fw-semibold" th:text="${report.location}"></p>
+            </div>
+            <div class="col-md-6">
+              <label class="text-muted small fw-semibold">REPORTED BY</label>
+              <p class="fw-semibold" th:text="${report.citizen.name} + ' (' + ${report.citizen.phone} + ')'"></p>
+            </div>
+            <div class="col-12">
+              <label class="text-muted small fw-semibold">DESCRIPTION</label>
+              <p th:text="${report.description}"></p>
+            </div>
+            <div class="col-md-6" th:if="${report.latitude != null}">
+              <label class="text-muted small fw-semibold">GPS COORDINATES</label>
+              <p th:text="${report.latitude} + ', ' + ${report.longitude}"></p>
+              <a th:href="'https://maps.google.com/maps?q=' + ${report.latitude} + ',' + ${report.longitude}"
+                 target="_blank" class="btn btn-sm btn-outline-danger rounded-pill">
+                <i class="fas fa-map-marker-alt me-1"></i>View on Google Maps
+              </a>
+            </div>
+            <div class="col-md-6">
+              <label class="text-muted small fw-semibold">SUBMITTED ON</label>
+              <p th:text="${#temporals.format(report.createdAt, 'dd MMM yyyy hh:mm a')}"></p>
+            </div>
+          </div>
+          <!-- Complaint Image -->
+          <div th:if="${report.complaintImage != null}" class="mt-3">
+            <label class="text-muted small fw-semibold">COMPLAINT PHOTO</label>
+            <div>
+              <img th:src="@{'/' + ${report.complaintImage}}" class="img-fluid rounded-3 shadow-sm" style="max-height:300px;" alt="Complaint"/>
+            </div>
+          </div>
+          <!-- Completion Image -->
+          <div th:if="${report.completionImage != null}" class="mt-3">
+            <label class="text-muted small fw-semibold">COMPLETION PHOTO</label>
+            <div>
+              <img th:src="@{'/' + ${report.completionImage}}" class="img-fluid rounded-3 shadow-sm" style="max-height:300px;" alt="Completion"/>
+            </div>
+          </div>
+          <!-- Map -->
+          <div th:if="${report.latitude != null}" class="mt-3">
+            <label class="text-muted small fw-semibold">MAP VIEW</label>
+            <div id="map" style="height:250px; border-radius:12px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Notes / Reject -->
+      <div class="card shadow-sm border-0 rounded-4" th:if="${report.status.name() == 'PENDING'}">
+        <div class="card-header bg-white border-0 py-3">
+          <h6 class="fw-bold mb-0 text-danger"><i class="fas fa-times-circle me-2"></i>Reject Complaint</h6>
+        </div>
+        <div class="card-body">
+          <form th:action="@{/admin/reports/{id}/reject(id=${report.id})}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <textarea name="adminNotes" class="form-control mb-2" rows="2" placeholder="Reason for rejection..."></textarea>
+            <button type="submit" class="btn btn-danger btn-sm rounded-pill" onclick="return confirm('Reject this complaint?')">
+              <i class="fas fa-times me-1"></i>Reject
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Assignment Panel -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 rounded-4 mb-3">
+        <div class="card-header bg-success text-white border-0 py-3">
+          <h6 class="fw-bold mb-0"><i class="fas fa-user-check me-2"></i>Assign Cleaner & Vehicle</h6>
+        </div>
+        <div class="card-body">
+          <form th:action="@{/admin/reports/{id}/assign(id=${report.id})}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Assign Cleaner</label>
+              <select name="cleanerId" class="form-select">
+                <option value="">-- Select Cleaner --</option>
+                <option th:each="c : ${cleaners}" th:value="${c.id}"
+                  th:text="${c.name} + ' (' + ${c.phone} + ')'"
+                  th:selected="${report.cleaner != null and report.cleaner.id == c.id}"></option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Assign Vehicle</label>
+              <select name="vehicleId" class="form-select">
+                <option value="">-- Select Vehicle --</option>
+                <option th:each="v : ${vehicles}" th:value="${v.id}"
+                  th:text="${v.vehicleNumber} + ' - ' + ${v.driverName} + ' (' + ${v.area} + ')'"
+                  th:selected="${report.vehicle != null and report.vehicle.id == v.id}"></option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Admin Notes</label>
+              <textarea name="adminNotes" class="form-control" rows="2" th:text="${report.adminNotes}"></textarea>
+            </div>
+            <button type="submit" class="btn btn-success w-100 rounded-pill fw-bold">
+              <i class="fas fa-paper-plane me-2"></i>Assign Now
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Current Assignment Info -->
+      <div class="card shadow-sm border-0 rounded-4 mb-3" th:if="${report.cleaner != null}">
+        <div class="card-body">
+          <h6 class="fw-bold text-info mb-3"><i class="fas fa-info-circle me-2"></i>Currently Assigned</h6>
+          <p class="mb-1"><strong>Cleaner:</strong> <span th:text="${report.cleaner.name}"></span></p>
+          <p class="mb-1"><strong>Phone:</strong> <span th:text="${report.cleaner.phone}"></span></p>
+          <p class="mb-1" th:if="${report.vehicle != null}"><strong>Vehicle:</strong> <span th:text="${report.vehicle.vehicleNumber}"></span></p>
+          <p class="mb-0" th:if="${report.assignedAt != null}"><strong>Assigned:</strong> <span th:text="${#temporals.format(report.assignedAt, 'dd MMM yyyy')}"></span></p>
+        </div>
+      </div>
+
+      <!-- Delete -->
+      <div class="card shadow-sm border-0 rounded-4 border-danger">
+        <div class="card-body">
+          <form th:action="@{/admin/reports/{id}/delete(id=${report.id})}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <button type="submit" class="btn btn-outline-danger w-100 rounded-pill"
+              onclick="return confirm('Delete this complaint permanently?')">
+              <i class="fas fa-trash me-2"></i>Delete Complaint
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script th:if="${report.latitude != null}">
+  var lat = [[${report.latitude}]];
+  var lng = [[${report.longitude}]];
+  var map = L.map('map').setView([lat, lng], 15);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+  var marker = L.marker([lat, lng]).addTo(map);
+  marker.bindPopup('<b>Garbage Location</b><br>[[${report.location}]]').openPopup();
+</script>
+</body>
+</html>

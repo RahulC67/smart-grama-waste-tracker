@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Smart Grama Waste Tracker</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <style>
+        .hero { background: linear-gradient(135deg, #1a6b1a 0%, #2ecc71 50%, #27ae60 100%); min-height: 100vh; }
+        .portal-card { transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; border: none; border-radius: 20px; }
+        .portal-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important; }
+        .icon-circle { width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2rem; }
+        .flow-step { border-left: 3px solid #2ecc71; padding-left: 20px; margin-bottom: 20px; }
+        .stats-bar { background: rgba(255,255,255,0.1); border-radius: 15px; }
+        .wave-bottom { position: absolute; bottom: 0; width: 100%; }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark position-absolute w-100" style="z-index:100; background:transparent;">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="#">
+      <i class="fas fa-recycle me-2"></i>Smart Grama Waste Tracker
+    </a>
+    <div class="ms-auto">
+      <a th:href="@{/auth/login}" class="btn btn-outline-light me-2">Login</a>
+      <a th:href="@{/auth/register?role=CITIZEN}" class="btn btn-warning fw-bold">Register</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero d-flex align-items-center text-white position-relative">
+  <div class="container text-center py-5 mt-5">
+    <div class="badge bg-warning text-dark mb-3 px-3 py-2 fs-6"><i class="fas fa-leaf me-2"></i>Government of Karnataka — BBMP Initiative</div>
+    <h1 class="display-3 fw-bold mb-3">Smart Grama<br/><span class="text-warning">Waste Tracker</span></h1>
+    <p class="lead mb-4 fs-5">Report garbage, track cleaners, and keep your city clean — like Swiggy, but for waste management!</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a th:href="@{/auth/register?role=CITIZEN}" class="btn btn-warning btn-lg fw-bold px-5 py-3 rounded-pill shadow">
+        <i class="fas fa-user-plus me-2"></i>Citizen Register
+      </a>
+      <a th:href="@{/auth/login}" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill">
+        <i class="fas fa-sign-in-alt me-2"></i>Login
+      </a>
+    </div>
+    <div class="row mt-5 text-center justify-content-center">
+      <div class="col-md-3 col-6 mb-3">
+        <div class="stats-bar p-3">
+          <div class="fs-2 fw-bold text-warning">1000+</div>
+          <div>Complaints Resolved</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 mb-3">
+        <div class="stats-bar p-3">
+          <div class="fs-2 fw-bold text-warning">50+</div>
+          <div>Active Cleaners</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 mb-3">
+        <div class="stats-bar p-3">
+          <div class="fs-2 fw-bold text-warning">24/7</div>
+          <div>Service Available</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Portals -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold display-6">Choose Your Portal</h2>
+      <p class="text-muted fs-5">Three dedicated portals for seamless waste management</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <!-- Citizen -->
+      <div class="col-md-4">
+        <div class="portal-card card shadow p-4 text-center h-100">
+          <div class="icon-circle bg-success bg-opacity-10 text-success">
+            <i class="fas fa-user"></i>
+          </div>
+          <h3 class="fw-bold text-success">Citizen</h3>
+          <p class="text-muted">Report garbage, share live location, and track your complaints in real-time.</p>
+          <ul class="list-unstyled text-start mb-4">
+            <li><i class="fas fa-check-circle text-success me-2"></i>Raise Garbage Complaints</li>
+            <li><i class="fas fa-check-circle text-success me-2"></i>Upload Photo Evidence</li>
+            <li><i class="fas fa-check-circle text-success me-2"></i>Share Live GPS Location</li>
+            <li><i class="fas fa-check-circle text-success me-2"></i>Track Complaint Status</li>
+            <li><i class="fas fa-check-circle text-success me-2"></i>Get Notifications</li>
+          </ul>
+          <div class="mt-auto">
+            <a th:href="@{/auth/register?role=CITIZEN}" class="btn btn-success btn-lg w-100 mb-2 rounded-pill">
+              <i class="fas fa-user-plus me-2"></i>Citizen Register
+            </a>
+            <a th:href="@{/auth/login}" class="btn btn-outline-success w-100 rounded-pill">Already registered? Login</a>
+          </div>
+        </div>
+      </div>
+      <!-- Admin -->
+      <div class="col-md-4">
+        <div class="portal-card card shadow p-4 text-center h-100 border-dark">
+          <div class="icon-circle bg-dark bg-opacity-10 text-dark">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          <h3 class="fw-bold">BBMP Admin</h3>
+          <p class="text-muted">Manage all complaints, assign cleaners and vehicles, view analytics.</p>
+          <ul class="list-unstyled text-start mb-4">
+            <li><i class="fas fa-check-circle text-dark me-2"></i>View All Complaints</li>
+            <li><i class="fas fa-check-circle text-dark me-2"></i>Assign Cleaners & Vehicles</li>
+            <li><i class="fas fa-check-circle text-dark me-2"></i>Manage Users & Cleaners</li>
+            <li><i class="fas fa-check-circle text-dark me-2"></i>Analytics & Reports</li>
+            <li><i class="fas fa-check-circle text-dark me-2"></i>Full System Control</li>
+          </ul>
+          <div class="mt-auto">
+            <a th:href="@{/auth/login}" class="btn btn-dark btn-lg w-100 rounded-pill">
+              <i class="fas fa-sign-in-alt me-2"></i>Admin Login
+            </a>
+            <small class="text-muted d-block mt-2">Default: admin@grama.gov.in</small>
+          </div>
+        </div>
+      </div>
+      <!-- Cleaner -->
+      <div class="col-md-4">
+        <div class="portal-card card shadow p-4 text-center h-100">
+          <div class="icon-circle bg-primary bg-opacity-10 text-primary">
+            <i class="fas fa-hard-hat"></i>
+          </div>
+          <h3 class="fw-bold text-primary">Cleaner</h3>
+          <p class="text-muted">View assigned tasks, navigate with Google Maps, upload completion photos.</p>
+          <ul class="list-unstyled text-start mb-4">
+            <li><i class="fas fa-check-circle text-primary me-2"></i>View Assigned Complaints</li>
+            <li><i class="fas fa-check-circle text-primary me-2"></i>Navigate with Google Maps</li>
+            <li><i class="fas fa-check-circle text-primary me-2"></i>Update Work Status</li>
+            <li><i class="fas fa-check-circle text-primary me-2"></i>Upload Completion Photo</li>
+            <li><i class="fas fa-check-circle text-primary me-2"></i>Get Notifications</li>
+          </ul>
+          <div class="mt-auto">
+            <a th:href="@{/auth/register?role=CLEANER}" class="btn btn-primary btn-lg w-100 mb-2 rounded-pill">
+              <i class="fas fa-user-plus me-2"></i>Cleaner Register
+            </a>
+            <a th:href="@{/auth/login}" class="btn btn-outline-primary w-100 rounded-pill">Already registered? Login</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it Works -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold display-6">How It Works</h2>
+      <p class="text-muted">Simple 6-step process — just like ordering food online!</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="flow-step"><h5 class="fw-bold"><span class="badge bg-success rounded-pill me-2">1</span>Citizen Reports</h5><p class="text-muted">Citizen takes photo, shares GPS location, submits complaint.</p></div>
+        <div class="flow-step"><h5 class="fw-bold"><span class="badge bg-success rounded-pill me-2">2</span>Admin Receives</h5><p class="text-muted">BBMP Admin sees complaint on dashboard instantly.</p></div>
+      </div>
+      <div class="col-md-4">
+        <div class="flow-step"><h5 class="fw-bold"><span class="badge bg-warning rounded-pill me-2">3</span>Admin Assigns</h5><p class="text-muted">Admin assigns cleaner and vehicle to the complaint.</p></div>
+        <div class="flow-step"><h5 class="fw-bold"><span class="badge bg-warning rounded-pill me-2">4</span>Cleaner Navigates</h5><p class="text-muted">Cleaner opens Google Maps navigation to reach the location.</p></div>
+      </div>
+      <div class="col-md-4">
+        <div class="flow-step"><h5 class="fw-bold"><span class="badge bg-primary rounded-pill me-2">5</span>Area Cleaned</h5><p class="text-muted">Cleaner cleans the area and uploads a completion photo.</p></div>
+        <div class="flow-step"><h5 class="fw-bold"><span class="badge bg-primary rounded-pill me-2">6</span>Citizen Notified</h5><p class="text-muted">Citizen receives notification that complaint is resolved!</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white py-4 text-center">
+  <div class="container">
+    <p class="mb-1"><i class="fas fa-recycle me-2 text-success"></i><strong>Smart Grama Waste Tracker</strong></p>
+    <p class="text-muted mb-0 small">BBMP Initiative | Government of Karnataka | Built with Spring Boot</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
